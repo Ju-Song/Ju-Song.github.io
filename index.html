@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stella</title>
+  <meta name="description" content="Stella — first-year undergraduate at UC Berkeley studying AI, interested in philosophy.">
+  <meta name="color-scheme" content="light dark">
+
+  <!-- Runs before first paint: marks JS as available and applies a saved theme (no flash). -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <span class="mark">Stella</span>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark mode">
+      <span class="theme-toggle__dot" aria-hidden="true"></span>
+      <span class="theme-toggle__label">Theme</span>
+    </button>
+  </header>
+
+  <main id="main">
+
+    <!-- INTRO -->
+    <section class="intro" aria-labelledby="intro-title">
+      <p class="eyebrow enter" style="--i:0">UC Berkeley · Class of 2030</p>
+      <h1 id="intro-title" class="enter" style="--i:1">Hi, I’m Stella.</h1>
+      <p class="lede enter" style="--i:2">
+        I’m a first-year undergraduate at UC&nbsp;Berkeley studying AI.
+        Outside of class I read a lot of philosophy.
+      </p>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section reveal" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <ul class="projects">
+        <!-- TODO: replace name, one-line description, and href -->
+        <li>
+          <a class="project" href="https://example.com/project-one">
+            <span class="project__name">Project One</span>
+            <span class="project__desc">One line about what it is and why it matters.</span>
+            <span class="project__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="project" href="https://example.com/project-two">
+            <span class="project__name">Project Two</span>
+            <span class="project__desc">One line about what it is and why it matters.</span>
+            <span class="project__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- LINKS -->
+    <section class="section reveal" aria-labelledby="links-title">
+      <h2 id="links-title">Links</h2>
+      <ul class="links">
+        <!-- TODO: replace the three hrefs -->
+        <li><a href="mailto:you@berkeley.edu">Email</a></li>
+        <li><a href="https://github.com/your-username" rel="me">GitHub</a></li>
+        <li><a href="cv.pdf">CV</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="foot reveal">
+    <p>© <span id="year">2026</span> Stella</p>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+
+      // Theme toggle
+      var btn = document.querySelector('.theme-toggle');
+      btn.addEventListener('click', function () {
+        var current = root.getAttribute('data-theme') ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var next = current === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+
+      // Scroll reveal
+      var items = document.querySelectorAll('.reveal');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('is-visible'); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
+        items.forEach(function (el) { io.observe(el); });
+      }
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
